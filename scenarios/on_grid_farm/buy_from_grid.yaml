@@ -1,0 +1,5 @@
+tractor: eletric_tractor_1
+
+pv_sources:
+  - pv_1
+  - pv_2

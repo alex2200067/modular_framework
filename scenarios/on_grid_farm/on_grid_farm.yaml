@@ -1,0 +1,37 @@
+simulation:
+  start: "2023-01-01 00:10:00"
+  end:   "2024-01-01 00:10:00"
+
+
+external_data:
+  - name: weather
+    time_column: DateTime
+    file: pvgis_data.csv
+
+pipeline:
+  - name: pv_1
+    module: PV
+    config: pv_1.yaml
+
+  - name: pv_2
+    module: PV
+    config: pv_2.yaml
+
+  - name: wind_turbine
+    module: WindTurbine
+    config: wind_turbine.yaml
+
+  - name: wind_turbine_turbulence
+    module: WindTurbineTurbulence
+    config: wind_turbine_turbulence.yaml
+
+  - name: eletric_tractor_1
+    module: ElectricTractor
+    config: eletric_tractor_2.yaml
+
+  - name: buy_from_grid
+    module: BuyFromGrid
+    config: buy_from_grid.yaml
+
+output:
+  path: "outputs/on_grid_farm.csv"

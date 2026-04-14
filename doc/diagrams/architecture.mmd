@@ -1,0 +1,34 @@
+graph TD
+    root["📁 seer/"]
+
+    root --> core["📁 core/\nMoteur du framework"]
+    root --> modules["📁 modules/\nModules de simulation"]
+    root --> fileio["📁 fileio/\nEntrées / sorties"]
+    root --> scenarios["📁 scenarios/\nConfigurations de scénarios"]
+    root --> tests["📁 tests/\nTests automatisés"]
+    root --> main["📄 main.py\nPoint d'entrée"]
+
+    core --> engine["engine.py\nOrchestre la simulation"]
+    core --> module_py["module.py\nClasse abstraite Module"]
+    core --> shared_state["shared_state.py\nBus de données central"]
+    core --> weather["weather.py\nFournisseur météo"]
+
+    fileio --> config_loader["config_loader.py\nChargeur YAML"]
+    fileio --> output_writer["output_writer.py\nÉcrivain CSV"]
+
+    scenarios --> scenario_dir["📁 mon_scenario/\nscenario.yaml\nmodule_config.yaml\n..."]
+
+    style root fill:#4A90D9,color:#fff,stroke:#2c6fad
+    style core fill:#7B68EE,color:#fff,stroke:#5a4fcf
+    style modules fill:#7B68EE,color:#fff,stroke:#5a4fcf
+    style fileio fill:#7B68EE,color:#fff,stroke:#5a4fcf
+    style scenarios fill:#7B68EE,color:#fff,stroke:#5a4fcf
+    style tests fill:#7B68EE,color:#fff,stroke:#5a4fcf
+    style main fill:#E8A838,color:#fff,stroke:#c07820
+    style engine fill:#5BAD72,color:#fff,stroke:#3d8f54
+    style module_py fill:#5BAD72,color:#fff,stroke:#3d8f54
+    style shared_state fill:#5BAD72,color:#fff,stroke:#3d8f54
+    style weather fill:#5BAD72,color:#fff,stroke:#3d8f54
+    style config_loader fill:#5BAD72,color:#fff,stroke:#3d8f54
+    style output_writer fill:#5BAD72,color:#fff,stroke:#3d8f54
+    style scenario_dir fill:#E8A838,color:#fff,stroke:#c07820

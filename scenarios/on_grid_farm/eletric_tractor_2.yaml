@@ -1,0 +1,12 @@
+capacity_kwh: 100
+work_power_kw: 18
+charge_power_kw: 50
+initial_soc_pct: 100
+
+operating_season:
+  start_month: 3   # March
+  end_month: 10    # October
+
+work_schedule:     # [start_hour, end_hour), end is exclusive
+  - [0, 5]
+  - [17, 22]

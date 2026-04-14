@@ -1,0 +1,16 @@
+weather_timeseries: weather
+
+turbine:
+  nominal_power_kw: 90
+  hub_height_m: 32
+  v_min: 2.75
+  v_nom: 7.5
+  v_max: 20.0
+
+wind_profile:
+  measurement_height_m: 10
+  surface_roughness_m: 0.03
+  kappa: 0.4
+  turbulence_dt_s: 0.1
+  integral_length_m: 100.0
+

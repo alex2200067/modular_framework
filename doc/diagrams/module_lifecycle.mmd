@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant E as SimulationEngine
+    participant M as Module
+    participant S as SharedState
+
+    rect rgb(220, 240, 255)
+        Note over E,S: Phase 1 — Initialisation (avant la boucle)
+        E->>M: initialize(config, state, time_index)
+        M->>S: declare_write("nom.variable", unit, description, owner)
+        M->>S: declare_read("autre.variable", reader)
+        Note over M: Lecture de la config,\nprécalculs invariants
+    end
+
+    rect rgb(220, 255, 220)
+        Note over E,S: Phase 2 — Boucle de simulation (un appel par pas de temps)
+        loop Pour chaque timestep t
+            E->>M: step(t, state)
+            M->>S: get("autre.variable")
+            S-->>M: valeur scalaire
+            M->>S: get_at("weather.ghi", t)
+            S-->>M: valeur de la série temporelle
+            M->>S: set("nom.variable", résultat)
+        end
+    end
+
+    rect rgb(255, 245, 220)
+        Note over E,S: Phase 3 — Finalisation (après la boucle)
+        E->>M: finalize(state)
+        Note over M: Calcul des statistiques\ncumulées, affichage, etc.
+    end

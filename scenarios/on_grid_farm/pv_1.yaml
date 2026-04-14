@@ -1,0 +1,27 @@
+
+weather_timeseries: weather
+
+location:
+  latitude: 50.56389182840358
+  longitude: 4.701803761280071
+  timezone: Europe/Brussels
+
+system:
+  surface_tilt: 20
+  surface_azimuth: 90
+  modules_per_string: 20
+  strings_per_inverter: 10
+  module_parameters:
+    pdc0: 250
+    gamma_pdc: -0.004
+  inverter_parameters:
+    pdc0: 100000
+    eta_inv_nom: 0.96
+  temperature_model_parameters:
+    a: -3.56
+    b: -0.075
+    deltaT: 3
+
+modelchain:
+  aoi_model: physical
+  spectral_model: no_loss

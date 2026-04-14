@@ -1,0 +1,19 @@
+scenario: on_grid_farm
+
+plots:
+  - title: "PV Generation"
+    subplots: false   # true = one subplot per series, false = all series on one axes
+    series:
+      - col: pv_1.energy_kwh
+        label: "PV 1"
+      - col: pv_2.energy_kwh
+        label: "PV 2"
+
+  # --- Example: subplots ---
+  # - title: "PV Comparison"
+  #   subplots: true
+  #   series:
+  #     - col: pv_1.energy_kwh
+  #       label: "PV 1"
+  #     - col: pv_2.energy_kwh
+  #       label: "PV 2"

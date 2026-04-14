@@ -1,0 +1,48 @@
+classDiagram
+    class Module {
+        <<abstract>>
+        +name : str
+        +initialize(config, state, time_index)*
+        +step(t, state)*
+        +finalize(state)
+    }
+
+    class SimulationEngine {
+        +run(scenario_path) DataFrame
+    }
+
+    class SharedState {
+        -_scalars : dict
+        -_timeseries : dict
+        -_declared : dict
+        -_reads : dict
+        +declare_write(name, unit, description, owner)
+        +declare_read(name, reader)
+        +load_timeseries(name, series, unit, description, owner)
+        +get(name) value
+        +set(name, value)
+        +get_at(name, t) value
+        +snapshot() dict
+        +print_dependency_report()
+    }
+
+    class WeatherDataProvider {
+        -config : dict
+        +fetch_and_load(state, time_index)
+    }
+
+    class ConfigLoader {
+        +load(path)$  dict
+    }
+
+    class OutputWriter {
+        +write(df, path)$
+    }
+
+    SimulationEngine --> SharedState : crée et gère
+    SimulationEngine --> WeatherDataProvider : instancie
+    SimulationEngine --> ConfigLoader : utilise
+    SimulationEngine --> OutputWriter : utilise
+    SimulationEngine "1" --> "1..*" Module : orchestre
+    Module --> SharedState : lit / écrit
+    WeatherDataProvider --> SharedState : charge les séries temporelles

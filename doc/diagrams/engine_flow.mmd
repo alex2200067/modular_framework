@@ -1,0 +1,20 @@
+flowchart TD
+    A([Début]) --> B["1. Charger scenario.yaml\n(ConfigLoader)"]
+    B --> C["2. Construire l'index temporel\n(pd.date_range)"]
+    C --> D["3. Créer SharedState\n(bus de données central)"]
+    D --> E["4. Charger les données météo\n(WeatherDataProvider.fetch_and_load)"]
+    E --> F["5. Pour chaque module du pipeline :\ninstancier + initialize(config, state, time_index)"]
+    F --> G["6. Afficher le rapport de dépendances\n(state.print_dependency_report)"]
+    G --> H{"7. Pour chaque\ntimestep t"}
+    H -->|prochain pas| I["Pour chaque module :\nmodule.step(t, state)"]
+    I --> J["state.snapshot()\ncapture l'état courant"]
+    J --> H
+    H -->|terminé| K["8. Pour chaque module :\nmodule.finalize(state)"]
+    K --> L["9. Écrire le CSV de sortie\n(OutputWriter.write)"]
+    L --> M([Fin])
+
+    style A fill:#5BAD72,color:#fff,stroke:#3d8f54
+    style M fill:#5BAD72,color:#fff,stroke:#3d8f54
+    style H fill:#E8A838,color:#fff,stroke:#c07820
+    style I fill:#7B68EE,color:#fff,stroke:#5a4fcf
+    style J fill:#7B68EE,color:#fff,stroke:#5a4fcf
